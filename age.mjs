@@ -1,0 +1,1 @@
+export function validateAge(raw){const value=String(raw).trim();if(!/^[0-9]{1,3}$/.test(value))return{ok:false,message:'请输入有效的整数年龄。'};const age=Number(value);if(age<18)return{ok:false,message:'本网站仅向年满 18 岁的访客开放。'};if(age>120)return{ok:false,message:'请核对填写的年龄。'};return{ok:true};}

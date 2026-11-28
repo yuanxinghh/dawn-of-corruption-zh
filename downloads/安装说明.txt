@@ -1,0 +1,19 @@
+﻿腐化黎明 · 简体中文补丁
+
+适用：Steam Windows 1.0.2，内部版本 1.0.2.1。
+需要已安装原版；本安装包不含游戏本体。
+
+1. 保存进度并退出游戏。
+2. 运行 Dawn-of-Corruption-ZH-Setup.exe。
+3. 选择含 Dawn of Corruption.exe 的原版游戏目录，点击“安装中文补丁”。
+4. 安装完成后，从原版入口启动。首次启动默认简体中文。
+
+恢复：重新打开同一安装程序，选择相同目录，点击“卸载并恢复”。
+原版 EXE 备份为 .dorr-zh-original.exe，请勿删除。
+补丁核验原版与输出文件 SHA-256；版本不符或备份被修改时会停止。
+不修改存档；全分支实机通关尚未验证。原版联网资源需求保持不变。
+如果目录无写入权限，请用有写入权限的账户运行安装程序。
+
+原作者：Sombreve。既有内置中文译文：Project Red。保留原署名与第三方许可证。
+发布页面：https://yuanxinghh.github.io/dawn-of-corruption-zh/
+反馈：drchenjunpeng@hotmail.com
