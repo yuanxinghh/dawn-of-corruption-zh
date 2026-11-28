@@ -1,6 +1,7 @@
 using System;using System.IO;using System.IO.Compression;using System.Linq;using System.Text;using System.Security.Cryptography;using System.Reflection;using System.Diagnostics;using System.Drawing;using System.Threading.Tasks;using System.Windows.Forms;
 public static class PatchCore{
- public const string OriginalHash="107a4796b0adf8811d7e5a6e3ea6036c86e7ccd0f36075a853453de19baca83c",PatchedHash="d5d04cea7c1a758e7da96e8f2669b16af7074ecc81430b4713efd294d2a7c18e",PayloadHash="61fb765d21fc31425983f69afc0c7f3faf62b98ffd862bcf0e31938f355c1ab7",ReleaseUrl="https://yuanxinghh.github.io/dawn-of-corruption-zh/";
+ public const string OriginalHash="107a4796b0adf8811d7e5a6e3ea6036c86e7ccd0f36075a853453de19baca83c",PatchedHash="9774877e67e2f82c738374ce8bd90fd031b7e37086ca87ce791b2f9bd66b2200",PayloadHash="2eb0e1400c4c6e0a77bcf86f9c9b73059871fd51dbd0bedbc5d8a6bf0f1f5057",ReleaseUrl="https://yuanxinghh.github.io/dawn-of-corruption-zh/";
+ static readonly string[] OlderPatchHashes={"d5d04cea7c1a758e7da96e8f2669b16af7074ecc81430b4713efd294d2a7c18e","a868ba13123246852d0007edb1c74fa4d83f015e560250569a53c13aacc7337e"};
  public const string GameName="Dawn of Corruption.exe",BackupName=".dorr-zh-original.exe";
  public static string Hash(string p){using(var f=File.OpenRead(p))using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
  static string HashBytes(byte[] bytes){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
@@ -27,15 +28,15 @@ public static class PatchCore{
  public static void Install(string input,Action<string> report){
   string root=Root(input),game=Path.Combine(root,GameName),backup=Path.Combine(root,BackupName);CheckClosed(game);string hash=Hash(game);
   if(hash==PatchedHash){report("此目录已安装中文补丁。");return;}
-  if(hash!=OriginalHash)throw new Exception("游戏 EXE 与已核验的 1.0.2 不一致，请勿对其他版本使用此补丁。");
+  if(hash!=OriginalHash&&!(OlderPatchHashes.Contains(hash)&&File.Exists(backup)&&Hash(backup)==OriginalHash))throw new Exception("游戏 EXE 与已核验的 1.0.2 不一致，请勿对其他版本使用此补丁。");
   if(File.Exists(backup)&&Hash(backup)!=OriginalHash)throw new Exception("现有备份校验不符，已停止操作。");
   string temp=Path.Combine(root,".dorr-zh-new-"+Guid.NewGuid().ToString("N"));
-  try{report("正在校验并生成中文文件……");Reconstruct(game,temp,Payload());if(!File.Exists(backup))File.Copy(game,backup,false);if(Hash(backup)!=OriginalHash)throw new Exception("原版备份校验失败。");report("正在替换游戏文件……");File.Replace(temp,game,null);report("中文补丁已安装。请从原版入口启动游戏。");}finally{if(File.Exists(temp))File.Delete(temp);}
+  try{report("正在校验并生成中文文件……");Reconstruct(hash==OriginalHash?game:backup,temp,Payload());if(!File.Exists(backup))File.Copy(game,backup,false);if(Hash(backup)!=OriginalHash)throw new Exception("原版备份校验失败。");report("正在替换游戏文件……");File.Replace(temp,game,null);report("中文补丁已安装。请从原版入口启动游戏。");}finally{if(File.Exists(temp))File.Delete(temp);}
  }
  public static void Uninstall(string input,Action<string> report){
   string root=Root(input),game=Path.Combine(root,GameName),backup=Path.Combine(root,BackupName);CheckClosed(game);string hash=Hash(game);
   if(hash==OriginalHash){report("此目录已是原版文件。");return;}
-  if(hash!=PatchedHash)throw new Exception("游戏文件已被其他程序修改，停止恢复以免覆盖其他更改。");
+  if(hash!=PatchedHash&&!OlderPatchHashes.Contains(hash))throw new Exception("游戏文件已被其他程序修改，停止恢复以免覆盖其他更改。");
   if(!File.Exists(backup)||Hash(backup)!=OriginalHash)throw new Exception("没有可校验的原版备份，无法自动恢复。");
   string temp=Path.Combine(root,".dorr-zh-restore-"+Guid.NewGuid().ToString("N"));try{File.Copy(backup,temp,false);if(Hash(temp)!=OriginalHash)throw new Exception("恢复文件校验失败。");File.Replace(temp,game,null);report("已恢复原版。原版备份已保留。");}finally{if(File.Exists(temp))File.Delete(temp);}
  }
