@@ -1,2 +1,2 @@
-26ca952d4b5482fe765ebe32edcda4c5cc2aa87316c2a158218c0d90e270a078  Dawn-of-Corruption-ZH-Setup.exe
-78fd37e7cece3a2e75712fc8f0602ebb6fe3c9a35d91a9016eb77602e45f5489  Dawn-of-Corruption-ZH-Patch.zip
+516bbbb104e67a87ddfc6fbef9d057445d805c9a9200b9fcf2ac90ebddad3402  Dawn-of-Corruption-ZH-Setup.exe
+50e75d4a0caa07142e76d4f3de4b2b3f686a095fe9d85980542f58486ed34cf9  Dawn-of-Corruption-ZH-Patch.zip

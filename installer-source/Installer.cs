@@ -1,7 +1,7 @@
 using System;using System.IO;using System.IO.Compression;using System.Linq;using System.Text;using System.Security.Cryptography;using System.Reflection;using System.Diagnostics;using System.Drawing;using System.Threading.Tasks;using System.Windows.Forms;
 public static class PatchCore{
- public const string OriginalHash="107a4796b0adf8811d7e5a6e3ea6036c86e7ccd0f36075a853453de19baca83c",PatchedHash="9774877e67e2f82c738374ce8bd90fd031b7e37086ca87ce791b2f9bd66b2200",PayloadHash="2eb0e1400c4c6e0a77bcf86f9c9b73059871fd51dbd0bedbc5d8a6bf0f1f5057",ReleaseUrl="https://yuanxinghh.github.io/dawn-of-corruption-zh/";
- static readonly string[] OlderPatchHashes={"d5d04cea7c1a758e7da96e8f2669b16af7074ecc81430b4713efd294d2a7c18e","a868ba13123246852d0007edb1c74fa4d83f015e560250569a53c13aacc7337e"};
+ public const string OriginalHash="107a4796b0adf8811d7e5a6e3ea6036c86e7ccd0f36075a853453de19baca83c",PatchedHash="2b3f65589fb0aa38303badeba7326e26910bd3ad32ab4f95baa0ef98d743b98d",PayloadHash="9c30ee5fc8219c42f9e71b0a5928649ce5c67f107d72ef9851d6f4a8b90d47b5",ReleaseUrl="https://yuanxinghh.github.io/dawn-of-corruption-zh/";
+ static readonly string[] OlderPatchHashes={"9774877e67e2f82c738374ce8bd90fd031b7e37086ca87ce791b2f9bd66b2200","d5d04cea7c1a758e7da96e8f2669b16af7074ecc81430b4713efd294d2a7c18e","a868ba13123246852d0007edb1c74fa4d83f015e560250569a53c13aacc7337e"};
  public const string GameName="Dawn of Corruption.exe",BackupName=".dorr-zh-original.exe";
  public static string Hash(string p){using(var f=File.OpenRead(p))using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
  static string HashBytes(byte[] bytes){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
